@@ -62,11 +62,11 @@
 
   .name{margin-top:16px;font-size:24px;font-weight:800;text-align:center;}
   .number{margin-top:2px;font-size:20px;text-align:center;}
-  .desc{margin-top:10px;font-size:19px;font-weight:700;text-align:center;line-height:1.25;
+  .desc{margin-top:10px;margin-bottom:22px;font-size:19px;font-weight:700;text-align:center;line-height:1.25;
     white-space:pre-wrap;max-width:390px;}
 
   .codewrap{margin-top:auto;margin-bottom:24px;width:100%;display:flex;flex-direction:column;align-items:center;}
-  .codebox{background:#fff;border-radius:16px;padding:14px 18px;display:flex;align-items:center;justify-content:center;}
+  .codebox{background:#fff;border-radius:10px;padding:3px;display:flex;align-items:center;justify-content:center;}
   .codebox canvas{display:block;}
   .expiry{margin-top:8px;font-size:15px;text-align:center;}
 
@@ -304,7 +304,7 @@ function drawBarcode(cv){
   while(x<w-6){const bw=1+Math.floor(r()*5);if(r()>0.4)g.fillRect(x,8,bw,h-16);x+=bw+1+Math.floor(r()*3);}
 }
 function drawQR(cv){
-  const n=25,cell=8,pad=10,size=n*cell+pad*2,dpr=window.devicePixelRatio||1;
+  const n=25,cell=8,pad=2,size=n*cell+pad*2,dpr=window.devicePixelRatio||1;
   cv.width=size*dpr;cv.height=size*dpr;cv.style.width=size+'px';cv.style.height=size+'px';
   const g=cv.getContext('2d');g.scale(dpr,dpr);
   g.fillStyle='#fff';g.fillRect(0,0,size,size);g.fillStyle='#000';
